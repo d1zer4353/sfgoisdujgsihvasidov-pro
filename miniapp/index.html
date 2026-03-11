@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./jackpot.css">
+<title>Diamond Sweet</title>
+</head>
+<body>
+<div class="page-shell">
+  <div class="topbar">
+    <div class="brand-card">
+      <div class="brand-title">💎 Diamond Sweet</div>
+      <div class="brand-subtitle">Premium casino slot experience • tumble • bombs • free spins</div>
+      <div class="player-chip">
+        <div class="chip-label">Player</div>
+        <div id="playerNameView" class="chip-value">Player</div>
+      </div>
+      <div id="bonusBadge" class="bonus-badge" style="display:none">BONUS MODE</div>
+    </div>
+
+    <div class="hud-card">
+      <div class="hud-pill"><div class="hud-label">Balance</div><div id="balanceView" class="hud-value">$0.00</div></div>
+      <div class="hud-pill"><div class="hud-label">Jackpot</div><div id="jackpotView" class="hud-value gold">$0.00</div></div>
+      <div class="hud-pill"><div class="hud-label">Free Spins</div><div id="freeSpinsView" class="hud-value green">0</div></div>
+      <div class="hud-pill"><div class="hud-label">VIP Level</div><div id="vipLevelView" class="hud-value vip">Bronze</div></div>
+      <div class="hud-pill"><div class="hud-label">VIP Points</div><div id="vipPointsView" class="hud-value">$0.00</div></div>
+      <div class="hud-pill"><div class="hud-label">Personal RTP</div><div id="personalRtpView" class="hud-value">0%</div></div>
+    </div>
+  </div>
+
+  <div class="slot-frame">
+    <div class="reels">
+      <div class="reel-window"><div class="reel-strip" id="reel0"></div></div>
+      <div class="reel-window"><div class="reel-strip" id="reel1"></div></div>
+      <div class="reel-window"><div class="reel-strip" id="reel2"></div></div>
+      <div class="reel-window"><div class="reel-strip" id="reel3"></div></div>
+      <div class="reel-window"><div class="reel-strip" id="reel4"></div></div>
+      <div class="reel-window"><div class="reel-strip" id="reel5"></div></div>
+    </div>
+  </div>
+
+  <div class="info-row">
+    <div class="control-card">
+      <div class="section-title">Bet selection</div>
+      <div id="bets" class="buttons"></div>
+      <div class="buttons">
+        <button onclick="spin()">SPIN</button>
+        <button onclick="buyBonus()">BUY BONUS x50</button>
+        <button id="turboBtn" class="turbo-btn" onclick="toggleTurbo()">TURBO OFF</button>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="section-title">VIP benefits</div>
+      <div class="vip-list">
+        <div>Bronze • start</div>
+        <div>Silver • 250 pts</div>
+        <div>Gold • 1000 pts</div>
+        <div>Platinum • 5000 pts</div>
+        <div>Diamond • 15000 pts</div>
+        <div>Black • 50000 pts</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>

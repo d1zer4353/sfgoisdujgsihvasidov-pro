@@ -1,0 +1,113 @@
+:root{
+  --bg1:#070b18;
+  --bg2:#0d1430;
+  --gold:#f4c86a;
+  --cyan:#62e7ff;
+  --green:#2fe08c;
+  --text:#f5f7ff;
+  --muted:#9aa6d1;
+}
+
+*{box-sizing:border-box}
+
+html,body{touch-action:manipulation;}
+
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  text-align:center;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(244,200,106,.18), transparent 28%),
+    radial-gradient(circle at 80% 12%, rgba(98,231,255,.12), transparent 30%),
+    linear-gradient(180deg, var(--bg2), var(--bg1));
+}
+
+.page-shell{max-width:980px;margin:0 auto;padding:18px 14px 36px;}
+
+.topbar{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;align-items:stretch;margin-bottom:16px;}
+
+.brand-card,.hud-card,.slot-frame,.control-card,.info-card{
+  border-radius:22px;
+  border:1px solid rgba(255,255,255,.07);
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.025));
+  box-shadow:0 20px 45px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.03);
+  backdrop-filter: blur(8px);
+}
+
+.brand-card{text-align:left;padding:18px 22px;}
+.brand-title{font-size:34px;font-weight:900;}
+.brand-subtitle{margin-top:8px;color:var(--muted);font-size:14px;}
+
+.player-chip{
+  margin-top:14px;display:inline-flex;flex-direction:column;gap:3px;
+  padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);
+}
+.chip-label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px;}
+.chip-value{font-size:18px;font-weight:800;}
+
+.hud-card{padding:16px;display:grid;gap:10px;}
+.hud-pill{
+  display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:18px;
+  background:linear-gradient(180deg, rgba(20,28,58,.95), rgba(11,16,36,.95));
+  border:1px solid rgba(255,255,255,.06);
+}
+.hud-label{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:1px;}
+.hud-value{font-size:22px;font-weight:900;color:#fff;}
+.hud-value.gold{color:var(--gold)}
+.hud-value.green{color:var(--green)}
+.hud-value.vip{color:#ffb84d}
+
+.slot-frame{width:max-content;margin:0 auto 16px;padding:18px;}
+.reels{display:grid;grid-template-columns:repeat(6, 72px);gap:10px;}
+.reel-window{height:236px;width:72px;overflow:hidden;border-radius:16px;background:linear-gradient(180deg, #0e1532, #0a1128);}
+.reel-strip{display:flex;flex-direction:column;gap:8px;transform:translateY(0px);will-change:transform;}
+
+.symbol{
+  width:72px;height:72px;display:flex;align-items:center;justify-content:center;border-radius:16px;
+  background:linear-gradient(180deg, #1a224a, #12183a);box-shadow:0 0 18px rgba(98,231,255,.12);
+}
+.symbol img{width:64px;height:64px;object-fit:contain;}
+.tumble-hit{animation:tumbleExplode .38s ease;box-shadow:0 0 22px rgba(255,211,105,.75);}
+
+@keyframes tumbleExplode{
+  0%{transform:scale(1); opacity:1;}
+  45%{transform:scale(1.12); opacity:1;}
+  100%{transform:scale(.78); opacity:.12;}
+}
+
+.info-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.control-card,.info-card{padding:16px;}
+.section-title{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;}
+
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;}
+button{
+  padding:12px 18px;border:none;border-radius:14px;font-weight:900;cursor:pointer;
+  color:#0d1020;background:linear-gradient(180deg, #43f4a0, #1eb56d);
+}
+.betbtn{min-width:70px;color:#fff;background:linear-gradient(180deg, #3c466e, #222a4d);}
+.betbtn.active{background:linear-gradient(180deg, #ffe08b, #f4c86a);color:#111;}
+.turbo-btn{background:linear-gradient(180deg, #42548f, #2b3766);color:#fff;}
+.turbo-btn.active{background:linear-gradient(180deg, #ffbe66, #ff9d2f);color:#111;}
+
+.vip-list{display:grid;gap:8px;text-align:left;color:var(--muted);}
+
+.win-overlay,.jackpot-overlay{
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,10,24,.82);z-index:10001;
+}
+.win-box,.jackpot-box{
+  text-align:center;padding:28px 32px;border-radius:28px;background:linear-gradient(180deg, rgba(35,24,10,.96), rgba(24,16,8,.96));border:2px solid #ffd369;
+}
+.win-type,.jackpot-title{font-size:56px;font-weight:900;color:#ffd369;}
+.win-amount,.jackpot-amount{margin-top:12px;font-size:44px;font-weight:900;color:#fff;}
+.jackpot-sub{margin-top:8px;font-size:18px;color:#e6d5a8;}
+
+@media (max-width:860px){
+  .topbar,.info-row{grid-template-columns:1fr;}
+  .reels{grid-template-columns:repeat(6, 58px);gap:8px;}
+  .reel-window,.symbol{width:58px}
+  .reel-window{height:220px}
+  .symbol{height:66px}
+  .symbol img{width:52px;height:52px}
+}
